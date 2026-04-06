@@ -1,0 +1,174 @@
+﻿<UserControl x:Class="IceSky.WpfAnimation.Sample.Controls.ShapeTestControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:sys="clr-namespace:System;assembly=netstandard" 
+             xmlns:local="clr-namespace:IceSky.WpfAnimation.Controls;assembly=IceSky.WpfAnimation"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+        <x:Array x:Key="StandardShapes" Type="{x:Type sys:String}">
+            <!-- 1. 矩形 - 直线 -->
+            <sys:String>M0,0 L100,0 L100,100 L0,100 Z</sys:String>
+            <!-- 2. 圆形 - 使用ArcSegment（标准圆形） -->
+            <sys:String>M50,0 A50,50 0 1 0 50,100 A50,50 0 1 0 50,0 Z</sys:String>
+            <!-- 3. 三角形 - 直线 -->
+            <sys:String>M50,0 L100,100 L0,100 Z</sys:String>
+            <!-- 4. 菱形 - 直线 -->
+            <sys:String>M50,0 L100,50 L50,100 L0,50 Z</sys:String>
+            <!-- 5. 六边形 - 直线 -->
+            <sys:String>M50,0 L90,25 L90,75 L50,100 L10,75 L10,25 Z</sys:String>
+            <!-- 6. 星星 - 直线 -->
+            <sys:String>M50,0 L61,35 L98,35 L68,57 L79,91 L50,70 L21,91 L32,57 L2,35 L39,35 Z</sys:String>
+            <!-- 7. 心形 - 使用贝塞尔曲线（标准心形） -->
+            <sys:String>M50,30 C20,10 0,50 50,90 C100,50 80,10 50,30 Z</sys:String>
+            <!-- 8. 圆角矩形 - 混合弧线和直线 -->
+            <sys:String>M20,0 L80,0 A20,20 0 0 1 100,20 L100,80 A20,20 0 0 1 80,100 L20,100 A20,20 0 0 1 0,80 L0,20 A20,20 0 0 1 20,0 Z</sys:String>
+        </x:Array>
+        <ElasticEase x:Key="ElasticEase" Oscillations="2" Springiness="2" EasingMode="EaseInOut"/>
+        <PowerEase x:Key="PowerEase" EasingMode="EaseInOut" Power="6"/>
+        <SineEase x:Key="SineEaseIn" EasingMode="EaseIn"/>
+        <CircleEase x:Key="CircleEaseOut" EasingMode="EaseOut"/>
+        <BackEase x:Key="BackEase" EasingMode="EaseInOut"/>
+        <BounceEase x:Key="BounceEaseIn" EasingMode="EaseIn"/>
+        <CubicEase x:Key="CubicEase" EasingMode="EaseInOut" />
+        <QuarticEase x:Key="QuarticEaseOut" EasingMode="EaseOut"/>
+        <ExponentialEase x:Key="ExponentialEase" EasingMode="EaseInOut"/>
+    </UserControl.Resources>
+    <Grid Background="#F0F0F0">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Background="White">
+            <StackPanel Margin="5 5 5 0">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="开始路径代码：" VerticalAlignment="Center"/>
+                    <ComboBox Width="100" Name="cbFromData" DisplayMemberPath="Name" SelectedValuePath="Data">
+                    </ComboBox>
+                </StackPanel>
+                <TextBox x:Name="txtStartPathData" Margin="5" Width="200" Height="60" TextWrapping="WrapWithOverflow" FontSize="10" AcceptsReturn="True" Text="M0,0 L100,0 L100,100 L0,100 Z"/>
+            </StackPanel>
+            <StackPanel Margin="5 0">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="结束路径代码：" VerticalAlignment="Center"/>
+                    <ComboBox Width="100" Name="cbToData" DisplayMemberPath="Name" SelectedValuePath="Data">
+                    </ComboBox>
+                </StackPanel>
+                <TextBox x:Name="txtEndPathData" Margin="5" Width="200" Height="60" TextWrapping="WrapWithOverflow" FontSize="10" AcceptsReturn="True" Text="M50,0 A50,50 0 1 0 50,100 A50,50 0 1 0 50,0 Z"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="5 0">
+                <TextBlock Text="动画时长(ms)：" VerticalAlignment="Center"/>
+                <Slider x:Name="sldAniDuration" Margin="5" Value="2000" Maximum="5000" Minimum="200" TickFrequency="100"/>
+                <TextBlock Text="{Binding ElementName=sldAniDuration,Path=Value}" Width="30"></TextBlock>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="5 0">
+                <TextBlock Text="开始延时(ms)：" VerticalAlignment="Center"/>
+                <Slider x:Name="sldDelay" Margin="5" Value="0" Maximum="2000" Minimum="0" TickFrequency="100"/>
+                <TextBlock Text="{Binding ElementName=sldDelay,Path=Value}"></TextBlock>
+            </StackPanel>
+            <!--<StackPanel Orientation="Horizontal" Margin="5 0">
+                <TextBlock Text="动画间隔(ms)：" VerticalAlignment="Center"/>
+                <Slider x:Name="sldInterval" Margin="5" Value="0" Maximum="2000" Minimum="0" TickFrequency="100"/>
+                <TextBlock Text="{Binding ElementName=sldInterval,Path=Value}"></TextBlock>
+            </StackPanel>-->
+            <StackPanel Orientation="Horizontal" Margin="5 0">
+                <TextBlock Text="动画方向：" VerticalAlignment="Center"/>
+                <ComboBox x:Name="cbDirection" Margin="5" Width="80">
+                    <ComboBoxItem IsSelected="True">Forward</ComboBoxItem>
+                    <ComboBoxItem>Reverse</ComboBoxItem>
+                    <ComboBoxItem>Alternate</ComboBoxItem>
+                </ComboBox>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="5 0">
+                <TextBlock Text="缓动方式：" VerticalAlignment="Center"/>
+                <ComboBox x:Name="cbEaseMode" Margin="5" Width="120">
+                    <ComboBoxItem IsSelected="True">BackEase</ComboBoxItem>
+                    <ComboBoxItem>BounceEaseIn</ComboBoxItem>
+                    <ComboBoxItem>CircleEaseOut</ComboBoxItem>
+                    <ComboBoxItem>CubicEase</ComboBoxItem>
+                    <ComboBoxItem>ElasticEase</ComboBoxItem>
+                    <ComboBoxItem>ExponentialEase</ComboBoxItem>
+                    <ComboBoxItem>PowerEase</ComboBoxItem>
+                    <ComboBoxItem>QuarticEaseOut</ComboBoxItem>
+                    <ComboBoxItem>SineEaseIn</ComboBoxItem>
+                </ComboBox>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="5">
+                <CheckBox x:Name="chkAutoPlay" IsChecked="True">自动播放</CheckBox>
+                <CheckBox x:Name="chkLoopPlay" Margin="10 0">循环播放</CheckBox>
+                <CheckBox x:Name="chkHoldEnd">结束保持</CheckBox>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="10" HorizontalAlignment="Center">
+                <Button x:Name="btnStartAni" Content="开始动画" Width="100" Height="30"/>
+                <Button x:Name="btnStopAni" Content="停止动画" Width="100" Height="30" Margin="5 0 0 0"/>
+            </StackPanel>
+        </StackPanel>
+
+        <Grid Grid.Column="1" Margin="5">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="1.2*"/>
+            </Grid.RowDefinitions>
+            <Border Background="White" 
+                        BorderBrush="#DDDDDD" BorderThickness="1"
+                        CornerRadius="8" Margin="5">
+                <StackPanel VerticalAlignment="Center">
+                    <local:GeometryMorphControl Name="gmcTest"
+                            FromGeometry="{Binding ElementName=txtStartPathData,Path=Text}"
+                            ToGeometry="{Binding ElementName=txtEndPathData,Path=Text}"
+                            AutoPlay="{Binding ElementName=chkAutoPlay,Path=IsChecked}" IsLooping="{Binding ElementName=chkLoopPlay,Path=IsChecked}"
+                            AnimationDuration="{Binding ElementName=sldAniDuration,Path=Value}"
+                            BeginTime="{Binding ElementName=sldDelay,Path=Value}"
+                            HoldEnd="{Binding ElementName=chkHoldEnd,Path=IsChecked}"
+                            AnimationDirection="{Binding ElementName=cbDirection,Path=Text}"
+                            Fill="#994CAF50"
+                            Stroke="#2E7D32"
+                            StrokeThickness="2"
+                            HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <Border Background="White" Grid.Row="1" Margin="5"
+                        BorderBrush="#DDDDDD" BorderThickness="1"
+                        CornerRadius="8">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="📋 形状序列动画" Margin="5"
+                                   FontSize="14" FontWeight="Bold" 
+                                   Foreground="#FF5722"/>
+
+                    <local:GeometryMorphControl Name="gmcTest1" Grid.Row="1"
+                            GeometryList="{StaticResource StandardShapes}"
+                            AutoPlay="False"
+                            AnimationDuration="{Binding ElementName=sldAniDuration,Path=Value}"
+                            BeginTime="{Binding ElementName=sldDelay,Path=Value}"
+                            AnimationDirection="{Binding ElementName=cbDirection,Path=Text}"
+                            EasingFunction="{Binding ElementName=gmcTest,Path=EasingFunction}"
+                            Fill="#FF5722"
+                            Stroke="#BF360C"
+                            StrokeThickness="2"
+                            HorizontalAlignment="Center"
+                            Margin="0,20"/>
+
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top">
+                        <Button x:Name="btnStartList" Content="开始动画" Width="70" Height="30" Margin="5 0"/>
+                        <Button x:Name="btnPauseList" Content="暂停动画" Width="70" Height="30" Margin="5 0"/>
+                        <Button x:Name="btnResumeList" Content="继续动画" Width="70" Height="30" Margin="5 0"/>
+                        <Button x:Name="btnStopList" Content="停止动画" Width="70" Height="30" Margin="5 0"/>
+                        <Button x:Name="btnPrev" Content="上一个" Width="70" Height="30" Margin="5 0"/>
+                        <Button x:Name="btnNext" Content="下一个" Width="70" Height="30" Margin="5 0"/>
+                    </StackPanel>
+
+                </Grid>
+            </Border>
+
+        </Grid>
+    </Grid>
+</UserControl>

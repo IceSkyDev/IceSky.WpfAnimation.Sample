@@ -1,0 +1,186 @@
+﻿<UserControl x:Class="IceSky.WpfAnimation.Sample.Controls.PathFlowTestControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:IceSky.WpfAnimation.Sample.Controls" 
+             xmlns:ctrl="clr-namespace:IceSky.WpfAnimation.Controls;assembly=IceSky.WpfAnimation"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+        <DataTemplate x:Key="WaterDropTemplate">
+            <Ellipse Width="15" Height="15" Fill="Green" Opacity="0.8">
+                <Ellipse.Effect>
+                    <DropShadowEffect BlurRadius="5" ShadowDepth="2" Color="LightBlue"/>
+                </Ellipse.Effect>
+            </Ellipse>
+        </DataTemplate>
+
+        <DataTemplate x:Key="WindTemplate">
+            <Grid>
+                <Path Data="M0,0 L10,5 L0,10 Z" Fill="Gold" Opacity="0.6">
+                    <Path.Effect>
+                        <BlurEffect Radius="2"/>
+                    </Path.Effect>
+                </Path>
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate x:Key="ArrowTemplate">
+            <Grid>
+                <Path Data="M0,0 L15,0 L12,-5 M15,0 L12,5" 
+                      Stroke="Red" StrokeThickness="2"/>
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>
+    <Grid Background="#f0f0f0">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Margin="10" Background="White">
+            <TextBlock Text="路径代码：" VerticalAlignment="Center"/>
+            <TextBox x:Name="txtPathData" Margin="5" Width="200" Height="80" TextWrapping="WrapWithOverflow" FontSize="12" AcceptsReturn="True" Text="M10,60 C80,20 120,100 160,60 C200,20 240,100 280,60"/>
+
+            <StackPanel Orientation="Horizontal" Margin="5">
+                <TextBlock Text="路径宽度:" VerticalAlignment="Center"/>
+                <Slider x:Name="sldSroke" Minimum="1" Maximum="50" Value="2"/>
+                <TextBox Text="{Binding ElementName=sldSroke,Path=Value}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="5">
+                <TextBlock Text="虚线数组：" VerticalAlignment="Center"/>
+                <TextBox x:Name="txtDashArray" Text="5,3"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="5">
+                <TextBlock Text="周期(秒):" VerticalAlignment="Center"/>
+                <Slider x:Name="speedSlider" Minimum="1" Maximum="10" Value="3" TickFrequency="0.5"/>
+                <TextBox Text="{Binding ElementName=speedSlider,Path=Value,StringFormat=F1}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="5">
+                <TextBlock Text="元素数量:" VerticalAlignment="Center"/>
+                <Slider x:Name="countSlider" Minimum="1" Maximum="30" Value="10"/>
+                <TextBox Text="{Binding ElementName=countSlider,Path=Value}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="5">
+                <TextBlock Text="间距系数:" VerticalAlignment="Center"/>
+                <Slider x:Name="spaceSlider" Minimum="0" Maximum="5" Value="1" TickFrequency="0.1"/>
+                <TextBox Text="{Binding ElementName=spaceSlider,Path=Value,StringFormat=F1}"/>
+            </StackPanel>
+            <!--<StackPanel Orientation="Horizontal" Margin="5">
+                <TextBlock Text="进度:" VerticalAlignment="Center"/>
+                <Slider x:Name="sldProgress" Minimum="0" Maximum="100" Value="0"/>
+                <TextBox Text="{Binding ElementName=sldProgress,Path=Value}"/>
+            </StackPanel>-->
+            <StackPanel Orientation="Horizontal" Margin="5">
+                <TextBlock Text="方向：" VerticalAlignment="Center"/>
+                <ComboBox x:Name="directionCombo" Width="60" SelectedIndex="0">
+                    <ComboBoxItem Tag="Forward">正向</ComboBoxItem>
+                    <ComboBoxItem Tag="Reverse">反向</ComboBoxItem>
+                    <ComboBoxItem Tag="Alternate">往返</ComboBoxItem>
+                </ComboBox>
+            </StackPanel>
+
+            <CheckBox x:Name="loopCheck" Margin="5" Content="循环播放" IsChecked="True"/>
+            <CheckBox x:Name="outlineCheck" Margin="5" Content="显示路径轮廓" IsChecked="False"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button x:Name="btnStart" Margin="5" Content="启动" Width="40" Click="BtnStart_Click"/>
+                <Button x:Name="btnPause" Margin="5" Content="暂停" Width="40" Click="BtnPause_Click"/>
+                <Button x:Name="btnResume" Margin="5" Content="继续" Width="40" Click="BtnResume_Click"/>
+                <Button x:Name="btnStop" Margin="5" Content="停止" Width="40" Click="BtnStop_Click"/>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- 动画展示区域 -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition Height="auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <ctrl:PathFlowControl x:Name="NativeDashAnimation" HorizontalAlignment="Center" AutoStart="True"
+                Data="{Binding ElementName=txtPathData,Path=Text}" VerticalAlignment="Center"
+                AnimationSpeed="{Binding ElementName=speedSlider,Path=Value}"
+                Direction="{Binding ElementName=directionCombo,Path=SelectedItem.Tag,Converter={StaticResource StringToEnumConverter}}"
+                IsLoop="{Binding ElementName=loopCheck,Path=IsChecked}"
+                ShowPathOutline="{Binding ElementName=outlineCheck,Path=IsChecked}"
+                Stroke="DodgerBlue"
+                StrokeThickness="{Binding ElementName=sldSroke,Path=Value}"
+                StrokeDashArray="{Binding ElementName=txtDashArray,Path=Text}"
+                StrokeStartLineCap="Round"/>
+            <TextBlock Text="{Binding ElementName=NativeDashAnimation,Path=FlowProgress,StringFormat=F1}" VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="10"/>
+
+
+            <ctrl:PathFlowControl x:Name="CustomElementAnimation" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center"
+                Data="{Binding ElementName=txtPathData,Path=Text}" AutoStart="True"
+                AnimationSpeed="{Binding ElementName=speedSlider,Path=Value}"
+                Direction="{Binding ElementName=directionCombo,Path=SelectedItem.Tag,Converter={StaticResource StringToEnumConverter}}"
+                IsLoop="{Binding ElementName=loopCheck,Path=IsChecked}"
+                ShowPathOutline="{Binding ElementName=outlineCheck,Path=IsChecked}"
+                ElementCount="{Binding ElementName=countSlider,Path=Value}"
+                ElementSpacingRatio="{Binding ElementName=spaceSlider,Path=Value}">
+                <ctrl:PathFlowControl.ElementTemplate>
+                    <DataTemplate>
+                        <Path
+                            Data="M0,0 L25,10 L0,20 L10,10 Z" 
+                            Fill="Red"
+                            Width="25"
+                            Height="25">
+                            <Path.Effect>
+                                <BlurEffect Radius="2"/>
+                            </Path.Effect>
+                        </Path>
+                    </DataTemplate>
+                </ctrl:PathFlowControl.ElementTemplate>
+            </ctrl:PathFlowControl>
+            <TextBlock Grid.Column="1" Text="{Binding ElementName=CustomElementAnimation,Path=FlowProgress,StringFormat=F1}" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="10"/>
+
+            <Border Grid.Row="0" Grid.ColumnSpan="2" BorderBrush="#3333" BorderThickness="0 0 0 1"></Border>
+            <ctrl:PathFlowControl x:Name="pfAnimation1" Grid.Row="1" HorizontalAlignment="Center" AutoStart="False" Margin="0 0 0 0"
+                Data="{Binding ElementName=txtPathData,Path=Text}"  VerticalAlignment="Center"
+                AnimationSpeed="{Binding ElementName=speedSlider,Path=Value}"
+                Direction="{Binding ElementName=directionCombo,Path=SelectedItem.Tag,Converter={StaticResource StringToEnumConverter}}"
+                IsLoop="{Binding ElementName=loopCheck,Path=IsChecked}"
+                FlowProgress="{Binding ElementName=sldProgress,Path=Value}"
+                ShowPathOutline="{Binding ElementName=outlineCheck,Path=IsChecked}"
+                StrokeThickness="{Binding ElementName=sldSroke,Path=Value}"
+                StrokeDashArray="{Binding ElementName=txtDashArray,Path=Text}"
+                StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                <ctrl:PathFlowControl.Stroke>
+                    <LinearGradientBrush StartPoint="0.5 0" EndPoint="0.5 1">
+                        <LinearGradientBrush.GradientStops>
+                            <GradientStop Offset="0" Color="Red"/>
+                            <GradientStop Offset="1" Color="Green"/>
+                        </LinearGradientBrush.GradientStops>
+                    </LinearGradientBrush>
+                </ctrl:PathFlowControl.Stroke>
+            </ctrl:PathFlowControl>
+            <TextBlock Text="{Binding ElementName=pfAnimation1,Path=FlowProgress,StringFormat=F1}" Grid.Row="1" VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="10"/>
+
+            <ctrl:PathFlowControl x:Name="pfAnimation2" Grid.Row="1" Grid.Column="1" AutoStart="False" Margin="0 20"
+                Data="M10,10 L100,10 L100,100 L200 100 L300 0"  HorizontalAlignment="Center" VerticalAlignment="Center"
+                AnimationSpeed="{Binding ElementName=speedSlider,Path=Value}"
+                ShowPathOutline="{Binding ElementName=outlineCheck,Path=IsChecked}"
+                Direction="{Binding ElementName=directionCombo,Path=SelectedItem.Tag,Converter={StaticResource StringToEnumConverter}}"
+                ElementCount="{Binding ElementName=countSlider,Path=Value}"
+                ElementSpacingRatio="{Binding ElementName=spaceSlider,Path=Value}"
+                FlowProgress="{Binding ElementName=sldProgress,Path=Value}" 
+                ElementTemplate="{StaticResource WaterDropTemplate}">
+            </ctrl:PathFlowControl>
+            <TextBlock Text="{Binding ElementName=pfAnimation2,Path=FlowProgress,StringFormat=F1}" Grid.Row="1" Grid.Column="1" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="10"/>
+
+            <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0 0 5 0" Background="White" HorizontalAlignment="Stretch">
+                <TextBlock Margin="10" FontSize="14" FontWeight="Bold" Foreground="#333" Text="Progress Bind Test"/>
+                    <TextBlock Text="进度:" VerticalAlignment="Center"/>
+                    <Slider x:Name="sldProgress" Minimum="0" Maximum="100" Value="0"/>
+                    <TextBox Text="{Binding ElementName=sldProgress,Path=Value}"/>
+            </StackPanel>
+        </Grid>
+
+    </Grid>
+</UserControl>

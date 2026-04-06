@@ -1,0 +1,129 @@
+﻿<Window x:Class="IceSky.WpfAnimation.Sample.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:IceSky.WpfAnimation.Sample.Controls"
+        xmlns:control="clr-namespace:IceSky.WpfAnimation.Controls;assembly=IceSky.WpfAnimation"
+        mc:Ignorable="d"
+        Title="IceSky WPFAnimation" Height="480" Width="800" MinHeight="480" MinWidth="700" WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+    </Window.Resources>
+    <Grid>
+        <TabControl>
+            <TabItem Header="Number">
+                <Grid Background="#F0F0F0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Background="White">
+                        <StackPanel Orientation="Horizontal" Margin="5 5 5 0">
+                            <TextBlock Text="目标数值：" VerticalAlignment="Center"/>
+                            <TextBox x:Name="txtTargetValue" Margin="5" Text="100" Width="100"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="5 0">
+                            <TextBlock Text="小数位数：" VerticalAlignment="Center"/>
+                            <Slider x:Name="sldCount" Margin="5" Value="0" Maximum="3" Minimum="0"/>
+                            <TextBlock Text="{Binding ElementName=sldCount,Path=Value,StringFormat=F{0}}"></TextBlock>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="5 0">
+                            <TextBlock Text="动画时长(ms)：" VerticalAlignment="Center"/>
+                            <Slider x:Name="sldAnimationDuration" Margin="5" Value="2000" Maximum="5000" Minimum="100" TickFrequency="100"/>
+                            <TextBlock Text="{Binding ElementName=sldAnimationDuration,Path=Value}" Width="30"></TextBlock>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="5 0">
+                            <TextBlock Text="收尾减速强度：" VerticalAlignment="Center"/>
+                            <Slider x:Name="sldEasingPower" Margin="5" Value="4" Maximum="7" Minimum="1"/>
+                            <TextBlock Text="{Binding ElementName=sldEasingPower,Path=Value}"></TextBlock>
+                        </StackPanel>
+                        <Button Content="随机变化" Width="100" Height="30" Margin="10" Click="BtnAutoRandomValue_Click"/>
+                    </StackPanel>
+                    <control:AnimatedNumber x:Name="NumberDisplay" Grid.Column="1" Foreground="Red" FontSize="48" HorizontalAlignment="Center" VerticalAlignment="Center" AnimationDuration="{Binding ElementName=sldAnimationDuration,Path=Value}" 
+                                            NumberFormat="{Binding ElementName=sldCount,Path=Value,StringFormat=F{0}}" EasingPower="{Binding ElementName=sldEasingPower,Path=Value}" TargetValue="{Binding ElementName=txtTargetValue,Path=Text}"/>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Path">
+                <Grid Background="#F0F0F0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Background="White">
+                        <StackPanel Margin="5 5 5 0">
+                            <TextBlock Text="路径代码：" VerticalAlignment="Center"/>
+                            <TextBox x:Name="txtPathData" Margin="5" Width="200" Height="130" TextWrapping="WrapWithOverflow" FontSize="12" AcceptsReturn="True" Text="M50,100 C150,50 250,150 350,100"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="5 0">
+                            <TextBlock Text="动画时长(ms)：" VerticalAlignment="Center"/>
+                            <Slider x:Name="sldPathAniDuration" Margin="5" Value="2000" Maximum="5000" Minimum="0" TickFrequency="100"/>
+                            <TextBlock Text="{Binding ElementName=sldPathAniDuration,Path=Value}" Width="30"></TextBlock>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="5 0">
+                            <TextBlock Text="路径速度：" VerticalAlignment="Center"/>
+                            <Slider x:Name="sldPathSpeed" Margin="5" Value="4" Maximum="10" Minimum="1" TickFrequency="0.1"/>
+                            <TextBlock Text="{Binding ElementName=sldPathSpeed,Path=Value,StringFormat=F1}"></TextBlock>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="5 0">
+                            <TextBlock Text="路径动画间隔：" VerticalAlignment="Center"/>
+                            <Slider x:Name="sldPathDelay" Margin="5" Value="100" Maximum="2000" Minimum="0" TickFrequency="100"/>
+                            <TextBlock Text="{Binding ElementName=sldPathDelay,Path=Value}"></TextBlock>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="5 0">
+                            <TextBlock Text="动画次数：" VerticalAlignment="Center"/>
+                            <Slider x:Name="sldRepeatCount" Margin="5" Value="0" Maximum="10" Minimum="0"/>
+                            <TextBlock Text="{Binding ElementName=sldRepeatCount,Path=Value}"></TextBlock>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="5">
+                            <CheckBox x:Name="chkAutoRatate" IsChecked="True">自动旋转</CheckBox>
+                            <CheckBox x:Name="chkShowPath" Margin="10 0">显示路径</CheckBox>
+                            <CheckBox x:Name="chkSplitPath">自动切分</CheckBox>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="10" HorizontalAlignment="Center">
+                            <Button x:Name="btnStartPathAni" Content="开始动画" Width="100" Height="30"/>
+                            <Button x:Name="btnStopPathAni" Content="停止动画" Width="100" Height="30" Margin="5 0 0 0"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <control:PathAnimationControl x:Name="pathAnimationControl" Grid.Column="1" 
+                                                  AnimationDuration="{Binding ElementName=sldPathAniDuration,Path=Value}" 
+                                                  PathDelay="{Binding ElementName=sldPathDelay,Path=Value}" 
+                                                  PathSpeed="{Binding ElementName=sldPathSpeed,Path=Value}"    
+                                                  RepeatCount="{Binding ElementName=sldRepeatCount,Path=Value}" 
+                                                  AutoRotate="{Binding ElementName=chkAutoRatate,Path=IsChecked}" 
+                                                  ShowPath="{Binding ElementName=chkShowPath,Path=IsChecked}" 
+                                                  PathData="{Binding ElementName=txtPathData,Path=Text}" 
+                                                  SplitFigures="{Binding ElementName=chkSplitPath,Path=IsChecked}">
+
+                        <!--<control:PathAnimationControl.PathData>
+                            <GeometryGroup>
+                                <PathGeometry Figures="M50,100 C150,50 250,150 350,100"/>
+                                <PathGeometry Figures="M50,150 L150,150"/>
+                                <PathGeometry Figures="M50,200 A150,50 0 1 1 350,200"/>
+                            </GeometryGroup>
+                        </control:PathAnimationControl.PathData>-->
+                        <Grid Background="Orange">
+                            <Ellipse Width="40" Height="30" Fill="Green" Stroke="White" StrokeThickness="1"/>
+                            <TextBox Text="IceSky" Width="80"/>
+                        </Grid>
+                    </control:PathAnimationControl>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Morph">
+                <local:ShapeTestControl/>
+            </TabItem>
+            <TabItem Header="Particle">
+                <local:ParticleTestControl/>
+            </TabItem>
+            <TabItem Header="PathFlow">
+                <local:PathFlowTestControl/>
+            </TabItem>
+            <TabItem Header="GridAnimation">
+                <local:GridAnimationTestControl/>
+            </TabItem>
+            <TabItem Header="CommonAnimation">
+                <local:CommonAnimationTestControl/>
+            </TabItem>
+        </TabControl>
+        <Button Grid.ColumnSpan="3" BorderBrush="Transparent" Background="Transparent" x:Name="btnHelp" Foreground="Blue" Cursor="Hand" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="5 0">Help</Button>
+    </Grid>
+</Window>

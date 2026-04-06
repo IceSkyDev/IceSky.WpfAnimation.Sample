@@ -1,0 +1,453 @@
+﻿<UserControl x:Class="IceSky.WpfAnimation.Sample.Controls.CommonAnimationTestControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:IceSky.WpfAnimation.Sample.Controls" 
+             xmlns:cfg="clr-namespace:IceSky.WpfAnimation.Models;assembly=IceSky.WpfAnimation"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+
+        <cfg:AnimationCollection x:Key="AC_BackInDown">
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_FadeIn}"/>
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_MoveFromUp}"/>
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_ScaleInX}" FromValue="1" ToValue="1.2" BeginTime="500"/>
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_ScaleInY}" FromValue="1" ToValue="1.2" BeginTime="500"/>
+        </cfg:AnimationCollection>
+        <cfg:AnimationCollection x:Key="AC_BackOutRight">
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_MoveToRight}" BeginTime="500"/>
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_ScaleOutX}" FromValue="1.2" ToValue="1"/>
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_ScaleOutY}" FromValue="1.2" ToValue="1"/>
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_FadeOut}" BeginTime="500"/>
+        </cfg:AnimationCollection>
+        <cfg:AnimationCollection x:Key="AC_SpeedInLeft">
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_MoveFromLeft}"/>
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_SkewX}" FromValue="30" ToValue="0"/>
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_SkewX}" FromValue="0" ToValue="-20" BeginTime="500" Duration="200"/>
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_FadeIn}" Duration="300"/>
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_SkewX}" FromValue="-20" ToValue="0" BeginTime="700" Duration="200"/>
+        </cfg:AnimationCollection>
+        <cfg:AnimationCollection x:Key="AC_SpeedOutRight">
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_MoveToRight}"/>
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_SkewX}" FromValue="0" ToValue="20"/>
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_FadeOut}" BeginTime="200" Duration="300"/>
+        </cfg:AnimationCollection>
+        <cfg:AnimationCollection x:Key="AC_FontSize">
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_FontSize}" ToValue="26" AutoReverse="True"/>
+        </cfg:AnimationCollection>
+        <cfg:AnimationCollection x:Key="AC_BorderAni">
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_BorderGrow}" FromValue="0" ToValue="5 0 0 0" Duration="200"/>
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_BorderGrow}" FromValue="5 0 0 0" ToValue="5 5 0 0" Duration="200" BeginTime="200"/>
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_BorderGrow}" FromValue="5 5 0 0" ToValue="5 5 5 0" Duration="200" BeginTime="400"/>
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_BorderGrow}" FromValue="5 5 5 0" ToValue="5" Duration="200" BeginTime="600"/>
+        </cfg:AnimationCollection>
+        <cfg:AnimationCollection x:Key="AC_BorderBottomAni">
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_WidthGrow}" FromValue="0" ToValue="250" AutoReverse="True"/>
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_BorderGrow}" FromValue="0" ToValue="0 0 0 10" AutoReverse="True"/>
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_FadeIn}"/>
+        </cfg:AnimationCollection>
+        <cfg:AnimationCollection x:Key="AC_RippleOut">
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_ScaleOutX}" FromValue="1" ToValue="1.1"/>
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_ScaleOutY}" FromValue="1" ToValue="1.2"/>
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_FadeOut}"/>
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_CornerRadius}" ToValue="8"/>
+        </cfg:AnimationCollection>
+        <cfg:AnimationCollection x:Key="AC_SweepToRight">
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_WidthGrow}" FromValue="0" ByValue="{x:Null}" AutoReverse="True" EasingType="SineEase"/>
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_BackgroundColor}" FromValue="#938f" ToValue="#38f" AutoReverse="True"/>
+        </cfg:AnimationCollection>
+        <cfg:AnimationCollection x:Key="AC_ShutterOut">
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_HeightGrow}" FromValue="0" ByValue="{x:Null}" AutoReverse="True" EasingType="SineEase"/>
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_BackgroundColor}" FromValue="#938f" ToValue="#38f" AutoReverse="True"/>
+        </cfg:AnimationCollection>
+        <cfg:AnimationCollection x:Key="AC_SwingIn">
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_RotateCW}" FromValue="-10" ToValue="10" UseMidSwing="True" RepeatBehavior="3x" Duration="1000"/>
+            <StaticResource ResourceKey="AC_ScaleFadeIn"/>
+        </cfg:AnimationCollection>
+        <cfg:AnimationCollection x:Key="AC_WobbleIn">
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_ShakeX}" FromValue="-50" ToValue="50" RepeatBehavior="3x"/>
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_RotateCW}" FromValue="-10" ToValue="10" UseMidSwing="True" RepeatBehavior="3x"/>
+            <cfg:AnimationSetting BasedOn="{StaticResource AS_FadeIn}"/>
+        </cfg:AnimationCollection>
+
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <!--<GroupBox Header="参数设置" Grid.ColumnSpan="3">
+            <StackPanel Orientation="Horizontal" Margin="5">
+                <TextBlock Margin="5">Duration: </TextBlock>
+                <Slider x:Name="sldDuration" Width="100" Minimum="100" Maximum="3000" TickFrequency="100" AutoToolTipPlacement="TopLeft"/>
+                
+            </StackPanel>
+        </GroupBox>-->
+        <Border x:Name="bdRipple" Grid.ColumnSpan="2" Margin="10" Background="#6666" CornerRadius="{Binding ElementName=bdBg,Path=CornerRadius}" RenderTransformOrigin=".5 .5" Opacity="0" 
+                Height="{Binding ElementName=bdBg,Path=Height}" Width="{Binding ElementName=bdBg,Path=Width}"/>
+        <Grid Grid.ColumnSpan="2" Margin="20">
+            <Border x:Name="bdBg" Background="#666" BorderBrush="Gray" BorderThickness="8" CornerRadius="3" Width="250" Height="100"/>
+            <Grid HorizontalAlignment="Center" Width="{Binding ElementName=bdBg,Path=Width}">
+                <Border x:Name="bdOutline" CornerRadius="{Binding ElementName=bdBg,Path=CornerRadius}" BorderBrush="DodgerBlue" Background="Transparent" HorizontalAlignment="Left" Height="{Binding ElementName=bdBg,Path=Height}" Width="{Binding ElementName=bdBg,Path=Width}"></Border>
+            </Grid>
+            <TextBlock x:Name="tbTitle" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="20 10" FontSize="16" Foreground="SkyBlue" FontWeight="Bold">IceSky</TextBlock>
+            <TextBlock x:Name="tbMain" Margin="5" FontWeight="Bold" FontSize="24" HorizontalAlignment="Center" Foreground="Orange" RenderTransformOrigin=".5 .5">WPFAnimation</TextBlock>
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" BorderBrush="Gray" BorderThickness="1">
+                <WrapPanel Margin="5" HorizontalAlignment="Center">
+                    <WrapPanel.Resources>
+                        <Style TargetType="Rectangle">
+                            <Setter Property="Width" Value="60"/>
+                            <Setter Property="Height" Value="60"/>
+                            <Setter Property="Margin" Value="10 0"/>
+                            <Setter Property="Fill" Value="Gray"/>
+                            <Setter Property="cfg:AnimatedElement.Trigger" Value="MouseEnter"/>
+                        </Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Margin" Value="5"/>
+                            <Setter Property="Width" Value="100"/>
+                            <Setter Property="Height" Value="30"/>
+                        </Style>
+                    </WrapPanel.Resources>
+                    <!--<Rectangle cfg:AnimatedElement.Animations="{StaticResource AC_FadeIn}" Opacity="0"/>-->
+                    <Button CommandParameter="AC_FadeIn" Click="PlayAnimation">FadeIn</Button>
+                    <Button CommandParameter="AC_FadeOut" Click="PlayAnimation">FadeOut</Button>
+                    <Button CommandParameter="AC_ScaleIn" Click="PlayAnimation">ScaleIn</Button>
+                    <Button CommandParameter="AC_ScaleOut" Click="PlayAnimation">ScaleOut</Button>
+                    <Button CommandParameter="AC_RotateCW" Click="PlayAnimation">RotateCW</Button>
+                    <Button CommandParameter="AC_RotateCCW" Click="PlayAnimation">RotateCCW</Button>
+                    <Button CommandParameter="AC_FlipX" Click="PlayAnimation">FlipX</Button>
+                    <Button CommandParameter="AC_FlipY" Click="PlayAnimation">FlipY</Button>
+                    <Button CommandParameter="AC_SkewX" Click="PlayAnimation">SkewX</Button>
+                    <Button CommandParameter="AC_SkewY" Click="PlayAnimation">SkewY</Button>
+                    <Button CommandParameter="AC_MoveFromLeft" Click="PlayAnimation">FromLeft</Button>
+                    <Button CommandParameter="AC_MoveFromRight" Click="PlayAnimation">FromRight</Button>
+                    <Button CommandParameter="AC_MoveFromUp" Click="PlayAnimation">FromUp</Button>
+                    <Button CommandParameter="AC_MoveFromDown" Click="PlayAnimation">FromDown</Button>
+                    <Button CommandParameter="AC_MoveToLeft" Click="PlayAnimation">ToLeft</Button>
+                    <Button CommandParameter="AC_MoveToRight" Click="PlayAnimation">ToRight</Button>
+                    <Button CommandParameter="AC_MoveToUp" Click="PlayAnimation">ToUp</Button>
+                    <Button CommandParameter="AC_MoveToDown" Click="PlayAnimation">ToDown</Button>
+                    <Button CommandParameter="AC_BounceIn" Click="PlayAnimation">BounceIn</Button>
+                    <Button CommandParameter="AC_BounceOut" Click="PlayAnimation">BounceOut</Button>
+                    <Button CommandParameter="AC_Pulse" Click="PlayAnimation">Pulse</Button>
+                    <Button CommandParameter="AC_Blur" Click="PlayAnimation">Blur</Button>
+                    <Button CommandParameter="AC_ShadowDepth" Click="PlayAnimation">ShadowDepth</Button>
+                    <Button CommandParameter="AC_ShadowDirection" Click="PlayAnimation">ShadowDirection</Button>
+                    <Button CommandParameter="AC_MarginGrow" Click="PlayAnimation" Tag="{Binding ElementName=tbTitle}">MarginGrow</Button>
+                    <Button CommandParameter="AC_MarginShrink" Click="PlayAnimation" Tag="{Binding ElementName=tbTitle}">MarginShrink</Button>
+                    <Button CommandParameter="AC_BorderGrow" Click="PlayAnimation" Tag="{Binding ElementName=bdBg}">BorderGrow</Button>
+                    <Button CommandParameter="AC_BorderShrink" Click="PlayAnimation" Tag="{Binding ElementName=bdBg}">BorderShrink</Button>
+                    <Button CommandParameter="AC_WidthGrow" Click="PlayAnimation" Tag="{Binding ElementName=bdBg}">WidthGrow</Button>
+                    <Button CommandParameter="AC_HeightGrow" Click="PlayAnimation" Tag="{Binding ElementName=bdBg}">HeightGrow</Button>
+                    <Button CommandParameter="AC_WidthShrink" Click="PlayAnimation" Tag="{Binding ElementName=bdBg}">WidthShrink</Button>
+                    <Button CommandParameter="AC_HeightShrink" Click="PlayAnimation" Tag="{Binding ElementName=bdBg}">HeightShrink</Button>
+                    <Button CommandParameter="AC_BackgroundColor" Click="PlayAnimation" Tag="{Binding ElementName=bdBg}">Background</Button>
+                    <Button CommandParameter="AC_ForegroundColor" Click="PlayAnimation">Foreground</Button>
+                    <Button CommandParameter="AC_ShakeX" Click="PlayAnimation">ShakeX</Button>
+                    <Button CommandParameter="AC_ShakeY" Click="PlayAnimation">ShakeY</Button>
+                    <Button CommandParameter="AC_CornerRadius" Click="PlayAnimation" Tag="{Binding ElementName=bdBg}">CornerRadius</Button>
+                    <Button CommandParameter="AC_Flash" Click="PlayAnimation">Flash</Button>
+                </WrapPanel>
+            </ScrollViewer>
+        </Grid>
+        <ScrollViewer Grid.Row="1" Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <WrapPanel HorizontalAlignment="Center" Margin="5">
+                <WrapPanel.Resources>
+                    <Style TargetType="Button">
+                        <Setter Property="Margin" Value="5"/>
+                        <Setter Property="Width" Value="100"/>
+                        <Setter Property="Height" Value="30"/>
+                    </Style>
+
+                </WrapPanel.Resources>
+
+                <Button CommandParameter="AC_ScaleRotateIn" Click="PlayAnimation">ScaleRotateIn</Button>
+                <Button CommandParameter="AC_ScaleRotateOut" Click="PlayAnimation">ScaleRotateOut</Button>
+                <Button CommandParameter="AC_ScaleFadeIn" Click="PlayAnimation">ScaleFadeIn</Button>
+                <Button CommandParameter="AC_ScaleFadeOut" Click="PlayAnimation">ScaleFadeOut</Button>
+                <Button CommandParameter="AC_FadeFromLeft" Click="PlayAnimation">FadeFromLeft</Button>
+                <Button CommandParameter="AC_FadeToRight" Click="PlayAnimation">FadeToRight</Button>
+                <Button CommandParameter="AC_BackInDown" Click="PlayAnimation">BackInDown</Button>
+                <Button CommandParameter="AC_BackOutRight" Click="PlayAnimation">BackOutRight</Button>
+                <Button CommandParameter="AC_SpeedInLeft" Click="PlayAnimation">SpeedInLeft</Button>
+                <Button CommandParameter="AC_SpeedOutRight" Click="PlayAnimation">SpeedOutRight</Button>
+                <Button CommandParameter="AC_FlipEnter" Click="PlayAnimation">FlipEnter</Button>
+                <Button CommandParameter="AC_BounceEnter" Click="PlayAnimation">BounceEnter</Button>
+                <Button CommandParameter="AC_EnterFromLeft" Click="PlayAnimation">EnterFromLeft</Button>
+                <Button CommandParameter="AC_ExitToRight" Click="PlayAnimation">ExitToRight</Button>
+                <Button CommandParameter="AC_SwingIn" Click="PlayAnimation">SwingIn</Button>
+                <Button CommandParameter="AC_WobbleIn" Click="PlayAnimation">WobbleIn</Button>
+
+                <Button CommandParameter="AC_FontSize" Click="PlayAnimation" Tag="{Binding ElementName=tbTitle}">FontSize</Button>
+                <Button CommandParameter="AC_BorderAni" Click="PlayAnimation" Tag="{Binding ElementName=bdOutline}">Outline</Button>
+                <Button CommandParameter="AC_BorderBottomAni" Click="PlayAnimation" Tag="{Binding ElementName=bdOutline}">Underline</Button>
+                <Button CommandParameter="AC_RippleOut" Click="PlayAnimation" Tag="{Binding ElementName=bdRipple}">RippleOut</Button>
+                <Button CommandParameter="AC_SweepToRight" Click="PlayAnimation" Tag="{Binding ElementName=bdOutline}">SweepToRight</Button>
+                <Button CommandParameter="AC_ShutterOut" Click="PlayAnimation" Tag="{Binding ElementName=bdOutline}">ShutterOut</Button>
+
+            </WrapPanel>
+        </ScrollViewer>
+
+        <Grid Grid.RowSpan="2" Grid.Column="2" Background="#eee">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <TextBlock Margin="10" FontWeight="Bold">事件测试</TextBlock>
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel HorizontalAlignment="Center" Margin="5">
+                    <TextBlock FontWeight="Bold" HorizontalAlignment="Center" Margin="0 10 0 0">加载动画</TextBlock>
+                    <Grid HorizontalAlignment="Center" Margin="-45 5 0 0">
+                        <Ellipse Width="15" Height="15" Fill="#af00" RenderTransformOrigin=".5 .5" cfg:AnimatedElement.Trigger="Loaded">
+                            <cfg:AnimatedElement.Animations>
+                                <cfg:AnimationCollection>
+                                    <cfg:AnimationSetting BasedOn="{StaticResource AS_ShakeX}" FromValue="0" ToValue="45" UseMidSwing="False" RepeatBehavior="Forever" Duration="600"></cfg:AnimationSetting>
+                                    <cfg:AnimationSetting BasedOn="{StaticResource AS_ScaleInX}" Duration="300" FromValue=".5" RepeatBehavior="Forever" AutoReverse="True"></cfg:AnimationSetting>
+                                    <cfg:AnimationSetting BasedOn="{StaticResource AS_ScaleInY}" Duration="300" FromValue=".5" RepeatBehavior="Forever" AutoReverse="True"></cfg:AnimationSetting>
+                                </cfg:AnimationCollection>
+                            </cfg:AnimatedElement.Animations>
+                        </Ellipse>
+                        <Ellipse Width="15" Height="15" Fill="#a0f0" RenderTransformOrigin=".5 .5" cfg:AnimatedElement.Trigger="Loaded">
+                            <cfg:AnimatedElement.Animations>
+                                <cfg:AnimationCollection>
+                                    <cfg:AnimationSetting BasedOn="{StaticResource AS_ShakeX}" Duration="600" FromValue="0" ToValue="45" UseMidSwing="False" RepeatBehavior="Forever" BeginTime="200"></cfg:AnimationSetting>
+                                    <cfg:AnimationSetting BasedOn="{StaticResource AS_ScaleInX}" Duration="300" FromValue=".5" BeginTime="200" RepeatBehavior="Forever" AutoReverse="True"></cfg:AnimationSetting>
+                                    <cfg:AnimationSetting BasedOn="{StaticResource AS_ScaleInY}" Duration="300" FromValue=".5" BeginTime="200" RepeatBehavior="Forever" AutoReverse="True"></cfg:AnimationSetting>
+                                </cfg:AnimationCollection>
+                            </cfg:AnimatedElement.Animations>
+                        </Ellipse>
+                        <Ellipse Width="15" Height="15" Fill="#a00f" RenderTransformOrigin=".5 .5" cfg:AnimatedElement.Trigger="Loaded">
+                            <cfg:AnimatedElement.Animations>
+                                <cfg:AnimationCollection>
+                                    <cfg:AnimationSetting BasedOn="{StaticResource AS_ShakeX}" Duration="600" FromValue="0" ToValue="45" UseMidSwing="False" RepeatBehavior="Forever" BeginTime="400"></cfg:AnimationSetting>
+                                    <cfg:AnimationSetting BasedOn="{StaticResource AS_ScaleInX}" Duration="300" FromValue=".5" BeginTime="400" RepeatBehavior="Forever" AutoReverse="True"></cfg:AnimationSetting>
+                                    <cfg:AnimationSetting BasedOn="{StaticResource AS_ScaleInY}" Duration="300" FromValue=".5" BeginTime="400" RepeatBehavior="Forever" AutoReverse="True"></cfg:AnimationSetting>
+                                </cfg:AnimationCollection>
+                            </cfg:AnimatedElement.Animations>
+                        </Ellipse>
+                    </Grid>
+
+                    <TextBlock FontWeight="Bold" HorizontalAlignment="Center" Margin="0 10 0 0">按钮点击动画</TextBlock>
+                    <Button x:Name="btnClick" Margin="5" Content="Click To Rotate" Width="100" Height="30" RenderTransformOrigin=".5 .5" 
+                            cfg:AnimatedElement.AnimationCompleted="BtnClick_AnimationCompleted" cfg:AnimatedElement.Trigger="MouseClick">
+                        <cfg:AnimatedElement.Animations>
+                            <cfg:AnimationCollection>
+                                <!-- 旋转动画 -->
+                                <cfg:AnimationSetting 
+                        AnimationType="Double"
+                        TargetProperty="Angle"
+                        FromValue="0" ToValue="360"
+                        Duration="2000"
+                        EasingType="CubicEase"
+                        EasingMode="EaseOut"/>
+
+                                <!-- 缩放动画 -->
+                                <cfg:AnimationSetting 
+                        AnimationType="Double"
+                        TargetProperty="ScaleX"
+                        FromValue="1" ToValue="1.5"
+                        Duration="1000" AutoReverse="True"
+                        EasingType="BounceEase"
+                        EasingMode="EaseOut"/>
+
+                                <!-- 透明度动画 -->
+                                <cfg:AnimationSetting 
+                        AnimationType="Double"
+                        TargetProperty="Opacity"
+                        FromValue="1" ToValue="0.5"
+                        Duration="1000"
+                        AutoReverse="True"/>
+                            </cfg:AnimationCollection>
+                        </cfg:AnimatedElement.Animations>
+                    </Button>
+
+                    <TextBlock FontWeight="Bold" HorizontalAlignment="Center" Margin="0 10 0 0">MouseOver动画</TextBlock>
+                    <Rectangle Width="100" Height="60" Stroke="Red" StrokeThickness="2" RadiusX="5" RadiusY="5" Fill="#0078D7">
+                        <cfg:AnimatedElement.Animations>
+                            <cfg:AnimationCollection>
+                                <cfg:AnimationSetting 
+                                    AnimationType="Color" 
+                                    TargetProperty="FillColor"
+                                    FromValue="#FF0078D7" ToValue="orange"
+                                    Duration="500"/>
+
+                                <cfg:AnimationSetting
+                                    AnimationType="Thickness" 
+                                    TargetProperty="Margin"
+                                    FromValue="2" ToValue="10"
+                                    Duration="500"/>
+
+                                <cfg:AnimationSetting
+                                    AnimationType="Double" 
+                                    TargetProperty="StrokeThickness"
+                                    FromValue="2" ToValue="10"
+                                    Duration="500"/>
+                                <cfg:AnimationSetting
+                                     AnimationType="Color" 
+                                     TargetProperty="StrokeColor"
+                                     FromValue="red" ToValue="green"
+                                     Duration="500" BeginTime="800"/>
+                                <cfg:AnimationSetting BasedOn="{StaticResource AS_RectRadiusX}" ToValue="50"/>
+                            </cfg:AnimationCollection>
+                        </cfg:AnimatedElement.Animations>
+                        <cfg:AnimatedElement.Trigger>MouseOver</cfg:AnimatedElement.Trigger>
+                    </Rectangle>
+
+                    <TextBlock FontWeight="Bold" HorizontalAlignment="Center" Margin="0 10 0 0">MouseEnter动画</TextBlock>
+                    <Border Width="50" Height="50" CornerRadius="0 50 0 50" Background="LightPink" cfg:AnimatedElement.Trigger="MouseEnter">
+                        <cfg:AnimatedElement.Animations>
+                            <cfg:AnimationCollection>
+                                <cfg:AnimationSetting AnimationType="CornerRadius" TargetProperty="CornerRadius" FromValue="0 50 0 50" ToValue="50 0 50 0" Duration="1000" RepeatBehavior="2x" UseMidSwing="True"></cfg:AnimationSetting>
+                            </cfg:AnimationCollection>
+                        </cfg:AnimatedElement.Animations>
+                    </Border>
+                    <Rectangle Width="200" Height="70" cfg:AnimatedElement.Trigger="MouseEnter">
+                        <Rectangle.Fill>
+                            <LinearGradientBrush StartPoint="0 0" EndPoint="1 1">
+                                <GradientStop Color="#FF0055cc" Offset="0"/>
+                                <GradientStop Color="#FF00CCFF" Offset="0.5"/>
+                                <GradientStop Color="#FF0077ee" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Rectangle.Fill>
+
+                        <cfg:AnimatedElement.Animations>
+                            <cfg:AnimationCollection>
+                                <!--<cfg:AnimationSetting
+                            AnimationType="Double"
+                            TargetProperty="Fill.(LinearGradientBrush.GradientStops)[1].Offset"
+                            FromValue="0"
+                            ToValue="1"
+                            Duration="500"
+                            AutoReverse="True"
+                            EasingType="CubicEase"
+                            EasingMode="EaseOut" UseMidSwing="True"/>-->
+
+                                <!--<cfg:AnimationSetting 
+                            AnimationType="Point"
+                            TargetProperty="Fill.(RadialGradientBrush.GradientOrigin)"
+                            FromValue="0 0"
+                            ToValue="1 1"
+                            Duration="500"
+                            RepeatBehavior="3"
+                            AutoReverse="True"
+                            EasingType="SineEase"
+                            EasingMode="EaseInOut" UseMidSwing="True"/>-->
+                                <cfg:AnimationSetting 
+                            AnimationType="Point"
+                            TargetProperty="Fill.(LinearGradientBrush.StartPoint)"
+                            FromValue="0 0"
+                            ToValue="0 1"
+                            Duration="1500"
+                            RepeatBehavior="3x"
+                            AutoReverse="True"
+                            EasingType="SineEase"
+                            EasingMode="EaseInOut" UseMidSwing="True"/>
+                                <cfg:AnimationSetting 
+                            AnimationType="Point"
+                            TargetProperty="Fill.(LinearGradientBrush.EndPoint)"
+                            FromValue="1 1"
+                            ToValue="1 0"
+                            Duration="1500"
+                            RepeatBehavior="3x"
+                            AutoReverse="True"
+                            EasingType="SineEase"
+                            EasingMode="EaseInOut" UseMidSwing="True"/>
+                            </cfg:AnimationCollection>
+                        </cfg:AnimatedElement.Animations>
+                    </Rectangle>
+
+                    <TextBlock FontWeight="Bold" HorizontalAlignment="Center" Margin="0 10 0 5">按键触发</TextBlock>
+                    <Button x:Name="btnKeyEnter" Content="获取焦点后按Ctrl+X键" Width="120" Height="36" 
+                            cfg:AnimatedElement.Trigger="KeyDown" cfg:AnimatedElement.TriggerKey="X" cfg:AnimatedElement.TriggerModifierKeys="Ctrl"
+                            cfg:AnimatedElement.AnimationCompleted="BtnClick_AnimationCompleted">
+                        <cfg:AnimatedElement.Animations>
+                            <cfg:AnimationCollection>
+                                <cfg:AnimationSetting 
+                        AnimationType="Double"
+                        TargetProperty="Width"
+                        FromValue="120" ToValue="150"
+                        Duration="1000" AutoReverse="True"
+                        EasingType="SineEase"
+                        EasingMode="EaseInOut"/>
+                            </cfg:AnimationCollection>
+                        </cfg:AnimatedElement.Animations>
+                    </Button>
+
+                    <TextBlock FontWeight="Bold" HorizontalAlignment="Center" Margin="0 15 0 0">数据触发</TextBlock>
+                    <CheckBox Name="chkPlay" Margin="5" Content="选中播放" cfg:AnimatedElement.Trigger="Focused">
+                        <cfg:AnimatedElement.Animations>
+                            <cfg:AnimationCollection>
+                                <cfg:AnimationSetting BasedOn="{StaticResource AS_ShakeY}"/>
+                            </cfg:AnimationCollection>
+                        </cfg:AnimatedElement.Animations>
+                    </CheckBox>
+                    <TextBlock x:Name="tbDataTrigger" Text="数据触发示例" Foreground="DodgerBlue" FontSize="20" Margin="10 0" RenderTransformOrigin="0 1"
+                       cfg:AnimatedElement.Trigger="DataTrigger" cfg:AnimatedElement.DataTriggerValue="{Binding ElementName=chkPlay,Path=IsChecked}">
+                        <cfg:AnimatedElement.Animations>
+                            <cfg:AnimationCollection>
+                                <cfg:AnimationSetting BasedOn="{StaticResource AS_SkewX}" RepeatBehavior="Forever"
+                                    AutoReverse="True"/>
+                            </cfg:AnimationCollection>
+                        </cfg:AnimatedElement.Animations>
+                    </TextBlock>
+
+                    <TextBox x:Name="txtDataTrigger" Margin="0 15 0 0" Width="200" Text="输入start触发动画，stop停止动画" cfg:AnimatedElement.Trigger="GotFocus">
+                        <cfg:AnimatedElement.Animations>
+                            <cfg:AnimationCollection>
+                                <cfg:AnimationSetting BasedOn="{StaticResource AS_WidthGrow}" AutoReverse="True"/>
+                            </cfg:AnimationCollection>
+                        </cfg:AnimatedElement.Animations>
+                    </TextBox>
+                    <Ellipse Width="60" Height="60" Margin="5" RenderTransformOrigin="0 1" Fill="HotPink"
+                             cfg:AnimatedElement.Trigger="DataTrigger" cfg:AnimatedElement.DataTriggerValue="{Binding ElementName=txtDataTrigger,Path=Text}"
+                             cfg:AnimatedElement.TriggerStartValue="start" cfg:AnimatedElement.TriggerStopValue="stop">
+                        <cfg:AnimatedElement.Animations>
+                            <cfg:AnimationCollection>
+                                <cfg:AnimationSetting BasedOn="{StaticResource AS_Flash}"/>
+                            </cfg:AnimationCollection>
+                        </cfg:AnimatedElement.Animations>
+                    </Ellipse>
+
+                    <TextBlock HorizontalAlignment="Center" FontWeight="Bold" Margin="0 10 0 5">动画控制</TextBlock>
+                    <Rectangle x:Name="btnHover" Width="150" Height="60" Fill="Orange">
+                        <cfg:AnimatedElement.Animations>
+                            <cfg:AnimationCollection>
+                                <cfg:AnimationSetting 
+                                    AnimationType="Color" 
+                                    TargetProperty="FillColor"
+                                    FromValue="Orange" ToValue="Blue" AutoReverse="True"
+                                    Duration="800" RepeatBehavior="Forever"/>
+                                <cfg:AnimationSetting
+                                    AnimationType="Double" 
+                                    TargetProperty="Width"
+                                    FromValue="200" ToValue="150" AutoReverse="True"
+                                    Duration="800" RepeatBehavior="Forever"/>
+                                <cfg:AnimationSetting BasedOn="{StaticResource AS_RectRadiusX}" ToValue="50"/>
+                            </cfg:AnimationCollection>
+                        </cfg:AnimatedElement.Animations>
+                    </Rectangle>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="播放" Width="50" Height="24" Margin="5" Click="BtnControl_Play"/>
+                        <Button Content="暂停" Width="50" Height="24" Margin="5" Click="BtnControl_Pause"/>
+                        <Button Content="继续" Width="50" Height="24" Margin="5" Click="BtnControl_Resume"/>
+                        <Button Content="停止" Width="50" Height="24" Margin="5" Click="BtnControl_Stop"/>
+                    </StackPanel>
+
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</UserControl>
