@@ -7,6 +7,9 @@
     </ApplicationDefinition>
   </ItemGroup>
   <ItemGroup>
+    <Compile Update="Controls\AnimatedItemsControlTest.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Update="Controls\CommonAnimationTestControl.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
@@ -21,6 +24,9 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Page Update="Controls\AnimatedItemsControlTest.xaml">
+      <SubType>Designer</SubType>
+    </Page>
     <Page Update="Controls\CommonAnimationTestControl.xaml">
       <SubType>Designer</SubType>
     </Page>

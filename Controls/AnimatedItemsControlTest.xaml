@@ -1,0 +1,278 @@
+﻿<UserControl x:Class="IceSky.WpfAnimation.Sample.Controls.AnimatedItemsControlTest"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:IceSky.WpfAnimation.Sample.Controls" 
+             xmlns:ctrl="clr-namespace:IceSky.WpfAnimation.Controls;assembly=IceSky.WpfAnimation"
+             xmlns:cfg="clr-namespace:IceSky.WpfAnimation.Models;assembly=IceSky.WpfAnimation"
+             xmlns:system="clr-namespace:System;assembly=netstandard"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+        <Style TargetType="Border">
+            <Setter Property="Background" Value="DodgerBlue"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Margin" Value="6 2"/>
+            <Setter Property="Padding" Value="14"/>
+        </Style>
+        <Style TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="15"/>
+        </Style>
+    </UserControl.Resources>
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <!-- 增删按钮 -->
+        <StackPanel Orientation="Horizontal" Margin="0 0 0 15" HorizontalAlignment="Center">
+            <Button x:Name="btnAdd" Content="添加元素" Padding="15 5" Margin="5" Click="BtnAdd_Click"/>
+            <Button x:Name="btnRemove" Content="删除元素" Padding="15 5" Margin="5" Click="BtnRemove_Click"/>
+            <TextBlock x:Name="txtCount" Margin="10 0" VerticalAlignment="Center" FontSize="14"/>
+        </StackPanel>
+
+        <TabControl Grid.Row="1">
+            <TabItem Header="VerticalStack">
+                <ScrollViewer>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <ctrl:AnimatedVerticalStackPanel x:Name="panelV" AnimationDelay="100" AnimatedOnScrollChanged="True">
+                            <ctrl:AnimatedVerticalStackPanel.PanelAnimations>
+                                <cfg:AnimationCollection>
+                                    <cfg:AnimationSetting BasedOn="{StaticResource AS_MoveFromLeft}" FromValue="-10"/>
+                                    <cfg:AnimationSetting BasedOn="{StaticResource AS_FadeIn}"/>
+                                </cfg:AnimationCollection>
+                            </ctrl:AnimatedVerticalStackPanel.PanelAnimations>
+                        </ctrl:AnimatedVerticalStackPanel>
+                        <ItemsControl Grid.Column="1" Name="icVS0" Margin="5 0">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <ctrl:AnimatedVerticalStackPanel AnimatedOnScrollChanged="True">
+                                        <ctrl:AnimatedVerticalStackPanel.PanelAnimations>
+                                            <cfg:AnimationCollection>
+                                                <StaticResource ResourceKey="AC_ScaleFadeIn"></StaticResource>
+                                            </cfg:AnimationCollection>
+                                        </ctrl:AnimatedVerticalStackPanel.PanelAnimations>
+                                    </ctrl:AnimatedVerticalStackPanel>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Background="Orange" Text="{Binding}" Padding="10" Foreground="White">
+                                    </TextBlock>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <ListBox Grid.Column="2" Name="icVS">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Background="Orange" Text="{Binding}" Padding="10" Foreground="White" cfg:AnimatedElement.Trigger="VisibleChanged" cfg:AnimatedElement.AnimationDelay="100">
+                                        <cfg:AnimatedElement.Animations>
+                                            <cfg:AnimationCollection>
+                                                <cfg:AnimationSetting BasedOn="{StaticResource AS_MoveFromLeft}" FromValue="-10"/>
+                                                <cfg:AnimationSetting BasedOn="{StaticResource AS_FadeIn}" Duration="500"/>
+                                            </cfg:AnimationCollection>
+                                        </cfg:AnimatedElement.Animations>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="HorizontalStack">
+                <ScrollViewer HorizontalScrollBarVisibility="Auto">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <ctrl:AnimatedHorizontalStackPanel x:Name="panelH" AnimationDelay="100" AnimatedOnScrollChanged="False">
+                            <ctrl:AnimatedHorizontalStackPanel.PanelAnimations>
+                                <cfg:AnimationCollection>
+                                    <cfg:AnimationSetting BasedOn="{StaticResource AS_MoveFromDown}" FromValue="10"/>
+                                    <cfg:AnimationSetting BasedOn="{StaticResource AS_FadeIn}"/>
+                                </cfg:AnimationCollection>
+                            </ctrl:AnimatedHorizontalStackPanel.PanelAnimations>
+                        </ctrl:AnimatedHorizontalStackPanel>
+                        <ItemsControl Grid.Row="1" Name="icHS0">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <ctrl:AnimatedHorizontalStackPanel AnimatedOnScrollChanged="True">
+                                        <ctrl:AnimatedHorizontalStackPanel.PanelAnimations>
+                                            <cfg:AnimationCollection>
+                                                <cfg:AnimationSetting BasedOn="{StaticResource AS_MoveFromDown}" FromValue="10"/>
+                                            </cfg:AnimationCollection>
+                                        </ctrl:AnimatedHorizontalStackPanel.PanelAnimations>
+                                    </ctrl:AnimatedHorizontalStackPanel>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Background="Orange" Text="{Binding}" Padding="10" Foreground="White" RenderTransformOrigin=".5 .5">
+                                    </TextBlock>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <ItemsControl Grid.Row="2" Name="icHS">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Background="Orange" Text="{Binding}" Padding="10" Foreground="White" cfg:AnimatedElement.Trigger="VisibleChanged" cfg:AnimatedElement.AnimationDelay="50">
+                                        <cfg:AnimatedElement.Animations>
+                                            <cfg:AnimationCollection>
+                                                <cfg:AnimationSetting BasedOn="{StaticResource AS_MoveFromDown}" FromValue="20"/>
+                                                <cfg:AnimationSetting BasedOn="{StaticResource AS_FadeIn}" Duration="500"/>
+                                            </cfg:AnimationCollection>
+                                        </cfg:AnimatedElement.Animations>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="WrapPanel">
+                <ScrollViewer>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <ctrl:AnimatedWrapPanel x:Name="panelW" RenderTransformOrigin=".5 .5" AnimationDelay="50">
+                            <ctrl:AnimatedWrapPanel.PanelAnimations>
+                                <cfg:AnimationCollection>
+                                    <StaticResource ResourceKey="AC_ScaleFadeIn"></StaticResource>
+                                </cfg:AnimationCollection>
+                            </ctrl:AnimatedWrapPanel.PanelAnimations>
+                        </ctrl:AnimatedWrapPanel>
+                        <ItemsControl Grid.Column="1" Name="icW0" Margin="5 0">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <ctrl:AnimatedWrapPanel AnimatedOnScrollChanged="True">
+                                        <ctrl:AnimatedWrapPanel.PanelAnimations>
+                                            <cfg:AnimationCollection>
+                                                <StaticResource ResourceKey="AC_FadeFromLeft"></StaticResource>
+                                            </cfg:AnimationCollection>
+                                        </ctrl:AnimatedWrapPanel.PanelAnimations>
+                                    </ctrl:AnimatedWrapPanel>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Background="Orange" Text="{Binding}" Padding="10" Foreground="White">
+                                    </TextBlock>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <ItemsControl Grid.Column="2" Name="icW1" MaxHeight="300" VerticalAlignment="Top">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Vertical"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Background="Orange" Text="{Binding}" Padding="10" Foreground="White" cfg:AnimatedElement.Trigger="VisibleChanged" cfg:AnimatedElement.AnimationDelay="50">
+                                        <cfg:AnimatedElement.Animations>
+                                            <cfg:AnimationCollection>
+                                                <cfg:AnimationSetting BasedOn="{StaticResource AS_MoveFromLeft}" FromValue="-10"/>
+                                                <cfg:AnimationSetting BasedOn="{StaticResource AS_FadeIn}" Duration="500"/>
+                                            </cfg:AnimationCollection>
+                                        </cfg:AnimatedElement.Animations>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="UniformGrid">
+                <ScrollViewer>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <ctrl:AnimatedUniformGrid x:Name="panelU" Columns="2" RenderTransformOrigin=".5 .5">
+                            <ctrl:AnimatedUniformGrid.PanelAnimations>
+                                <cfg:AnimationCollection>
+                                    <cfg:AnimationSetting BasedOn="{StaticResource AS_FadeIn}" Duration="500"/>
+                                </cfg:AnimationCollection>
+                            </ctrl:AnimatedUniformGrid.PanelAnimations>
+                        </ctrl:AnimatedUniformGrid>
+                        <ItemsControl Grid.Column="1" Name="icU0" Margin="5 0">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <ctrl:AnimatedUniformGrid Columns="3" AnimatedOnScrollChanged="True" RenderTransformOrigin=".5 .5">
+                                        <ctrl:AnimatedUniformGrid.PanelAnimations>
+                                            <cfg:AnimationCollection>
+                                                <StaticResource ResourceKey="AC_ScaleFadeIn"></StaticResource>
+                                            </cfg:AnimationCollection>
+                                        </ctrl:AnimatedUniformGrid.PanelAnimations>
+                                    </ctrl:AnimatedUniformGrid>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Background="Orange" Text="{Binding}" Padding="10" Foreground="White">
+                                    </TextBlock>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <ItemsControl Grid.Column="2" Name="icU1">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Rows="3"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Background="Orange" Text="{Binding}" Padding="10" Foreground="White" cfg:AnimatedElement.Trigger="MouseEnter" cfg:AnimatedElement.AnimationDelay="50">
+                                        <cfg:AnimatedElement.Animations>
+                                            <cfg:AnimationCollection>
+                                                <cfg:AnimationSetting BasedOn="{StaticResource AS_MoveFromLeft}" FromValue="-10"/>
+                                                <cfg:AnimationSetting BasedOn="{StaticResource AS_FadeIn}" Duration="500"/>
+                                            </cfg:AnimationCollection>
+                                        </cfg:AnimatedElement.Animations>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+            <!--<TabItem Header="Grid">
+                <ScrollViewer>
+                    <ctrl:AnimatedGrid x:Name="panelG">
+                        <ctrl:AnimatedGrid.PanelAnimations>
+                            <cfg:AnimationCollection>
+                                <StaticResource ResourceKey="AC_Blur"></StaticResource>
+                            </cfg:AnimationCollection>
+                        </ctrl:AnimatedGrid.PanelAnimations>
+                    </ctrl:AnimatedGrid>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="DockPanel">
+                <ScrollViewer>
+                    <ctrl:AnimatedDockPanel x:Name="panelD"/>
+                </ScrollViewer>
+            </TabItem>-->
+        </TabControl>
+    </Grid>
+</UserControl>

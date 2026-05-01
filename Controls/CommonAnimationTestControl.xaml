@@ -80,7 +80,7 @@
         <Grid.ColumnDefinitions>
             <ColumnDefinition/>
             <ColumnDefinition/>
-            <ColumnDefinition/>
+            <ColumnDefinition MinWidth="270"/>
         </Grid.ColumnDefinitions>
         <!--<GroupBox Header="参数设置" Grid.ColumnSpan="3">
             <StackPanel Orientation="Horizontal" Margin="5">
